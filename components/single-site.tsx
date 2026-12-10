@@ -198,7 +198,7 @@ function HomePanel({ go }: { go: (tab: TabKey) => void }) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.3, duration: 0.7, ease: EASE }}
         aria-hidden="true"
-        className="mx-auto flex size-32 items-center justify-center rounded-3xl border border-border bg-card shadow-lift sm:size-40"
+        className="mx-auto flex size-24 items-center justify-center rounded-3xl border border-border bg-card shadow-lift sm:size-40"
       >
         <span
           dir="ltr"
@@ -273,13 +273,13 @@ function ExperiencePanel() {
   const v = list[selected];
 
   return (
-    <div className="mx-auto grid h-full max-w-6xl gap-6 px-5 py-4 lg:grid-cols-[17rem_1fr]">
+    <div className="grid h-full grid-cols-1 gap-4 px-5 py-4 mx-auto max-w-6xl lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
       {/* Horizontal chips on mobile, vertical list on desktop */}
-      <div className="min-h-0">
+      <div className="min-h-0 min-w-0">
         <p className="mb-3 hidden text-xs font-semibold text-muted-foreground lg:block">
           {t.experience.subtitle}
         </p>
-        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-col lg:overflow-visible">
+        <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-col lg:overflow-visible">
           {list.map((item, i) => (
             <button
               key={item.slug}
@@ -308,7 +308,7 @@ function ExperiencePanel() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: EASE }}
-          className="min-h-0"
+          className="min-h-0 min-w-0"
         >
           <Card className="flex h-full flex-col p-6">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -452,7 +452,13 @@ function ContactPanel() {
 export function SingleSite() {
   const { locale, t } = useI18n();
   const [tab, setTab] = useState<TabKey>("home");
+  const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+
+  // Reset the stage's internal scroll whenever the panel changes.
+  useEffect(() => {
+    stageRef.current?.scrollTo({ top: 0 });
+  }, [tab]);
 
   const labels: Record<TabKey, string> = {
     home: t.nav.home,
@@ -542,7 +548,7 @@ export function SingleSite() {
 
       {/* Main stage — the only region that may scroll internally, never the page */}
       <main id="content" className="relative min-h-0 flex-1">
-        <div className="panel-scroll absolute inset-0">
+        <div ref={stageRef} className="panel-scroll absolute inset-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
