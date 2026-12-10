@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn, withBase, BASE_PATH } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
@@ -17,6 +17,9 @@ const sizes: Record<Size, string> = {
   lg: "h-12 px-7 text-base gap-2.5",
 };
 
+/** Anchor hrefs like /fa/contact/ must carry the hosting base path. */
+const EXTERNAL = /^(https?:|mailto:|tel:|#)/;
+
 type ButtonProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: Variant;
   size?: Size;
@@ -27,10 +30,16 @@ export function Button({
   variant = "primary",
   size = "md",
   className,
+  href: rawHref,
   ...props
 }: ButtonProps) {
+  const href =
+    EXTERNAL.test(rawHref ?? "") || rawHref!.startsWith(BASE_PATH)
+      ? rawHref!
+      : withBase(rawHref!);
   return (
     <a
+      href={href}
       className={cn(
         "inline-flex select-none items-center justify-center rounded-lg font-semibold",
         "transition-[background-color,border-color,color,opacity,transform] duration-200",

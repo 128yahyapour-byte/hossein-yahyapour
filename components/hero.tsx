@@ -2,10 +2,9 @@
 
 import { useI18n } from "@/lib/i18n";
 import { monogram, contact } from "@/lib/data";
-import { withBase } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
-import { DownloadIcon, MailIcon } from "@/components/ui/icons";
+import { MailIcon } from "@/components/ui/icons";
 import { HeroReveal } from "@/components/reveal";
 
 export function Hero() {
@@ -46,9 +45,8 @@ export function Hero() {
                 <MailIcon width={18} height={18} />
                 {t.hero.ctaContact}
               </Button>
-              <Button href={withBase("/resume.pdf")} variant="secondary" size="lg">
-                <DownloadIcon width={18} height={18} />
-                {t.hero.ctaResume}
+              <Button href={`/${locale}/projects/`} variant="secondary" size="lg">
+                {t.nav.projects}
               </Button>
             </div>
             <p className="mt-4 text-xs text-muted-foreground/70">

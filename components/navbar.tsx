@@ -4,9 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import { withBase, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { DownloadIcon } from "@/components/ui/icons";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -82,16 +81,11 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <LocaleSwitch />
           <ThemeToggle />
-          <Button
-            href={withBase("/resume.pdf")}
-            variant="secondary"
-            size="md"
-            className="hidden sm:inline-flex"
-            aria-label={t.nav.resume}
-          >
-            <DownloadIcon width={16} height={16} />
-            {t.nav.resume}
-          </Button>
+          <div className="max-sm:hidden">
+            <Button href={`/${locale}/contact/`} variant="primary" size="md">
+              {t.nav.contact}
+            </Button>
+          </div>
         </div>
       </nav>
 

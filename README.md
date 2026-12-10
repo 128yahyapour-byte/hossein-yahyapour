@@ -73,8 +73,10 @@ Live at: `https://128yahyapour-byte.github.io/hossein-yahyapour/`
    (currently Vazirmatn + Inter).
 4. **Profile photo** — replace the monogram block in `components/hero.tsx`
    with a `next/image` (add the file to `public/`, e.g. `public/avatar.webp`).
-5. **CV file** — drop your PDF at `public/resume.pdf`; the "Download CV"
-   buttons already point there.
+5. **CV file** — drop your PDF at `public/resume.pdf`, then restore the
+   "Download CV" button: import `DownloadIcon` in `components/hero.tsx` /
+   `components/navbar.tsx` and point a `Button` at `"/resume.pdf"`. The button
+   is currently omitted so no visitor hits a 404 before the file exists.
 6. **Social links** — add real profile URLs in `components/footer.tsx`.
 7. **Project screenshots** — replace the gradient monogram cover in
    `components/projects-grid.tsx` with an `<img>`/`next/image` per venture.
