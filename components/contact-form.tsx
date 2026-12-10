@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { contact } from "@/lib/data";
-import { MailIcon, PhoneIcon, SendIcon } from "@/components/ui/icons";
+import { MailIcon, PhoneIcon, SendIcon, InstagramIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 type Fields = { name: string; email: string; message: string };
@@ -158,6 +158,24 @@ export function ContactForm() {
         >
           <MailIcon width={18} height={18} />
           <span dir="ltr">{contact.email}</span>
+        </a>
+        <a
+          href={contact.telegramHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center gap-3 rounded-xl border border-border p-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+        >
+          <SendIcon width={18} height={18} />
+          <span dir="ltr">{`@${contact.telegramHandle}`}</span>
+        </a>
+        <a
+          href={contact.instagramHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 flex items-center gap-3 rounded-xl border border-border p-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+        >
+          <InstagramIcon width={18} height={18} />
+          <span dir="ltr">{`@${contact.instagramHandle}`}</span>
         </a>
       </aside>
 

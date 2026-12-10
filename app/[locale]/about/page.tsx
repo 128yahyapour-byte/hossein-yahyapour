@@ -3,6 +3,9 @@ import { FactsBento } from "@/components/facts-bento";
 import { SkillsGrid } from "@/components/skills-grid";
 import { SectionHeader } from "@/components/section-header";
 import { Reveal } from "@/components/reveal";
+import { Badge } from "@/components/ui/card";
+import { personal } from "@/lib/data";
+import type { Locale } from "@/lib/locales";
 import fa from "@/lib/dictionaries/fa";
 import en from "@/lib/dictionaries/en";
 
@@ -21,7 +24,8 @@ export default async function AboutPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: raw } = await params;
+  const locale = (raw === "en" ? "en" : "fa") as Locale;
   const t = locale === "en" ? en : fa;
 
   return (
@@ -32,6 +36,13 @@ export default async function AboutPage({
         <h1 className="mt-3 text-3xl font-black leading-snug tracking-tight sm:text-4xl">
           {t.aboutTeaser.lead}
         </h1>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Badge tone="neutral">{personal.born[locale]}</Badge>
+          <Badge tone="neutral">{personal.based[locale]}</Badge>
+          <Badge tone="gold">
+            <span dir="ltr">MBA / DBA</span>
+          </Badge>
+        </div>
       </Reveal>
       <Reveal delay={0.08}>
         <div className="mt-8 columns-1 gap-10 text-base font-light leading-9 text-muted-foreground sm:columns-2">

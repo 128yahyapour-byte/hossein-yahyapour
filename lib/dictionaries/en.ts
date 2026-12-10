@@ -20,7 +20,7 @@ const en: Dict = {
     name: "Hossein Yahyapour",
     degrees: "MBA / DBA",
     positioning:
-      "Since 2009 I have built 10+ internet products from zero, bootstrapped with my own capital — from content and music platforms to online food ordering and B2B supply chains.",
+      "Since 2008 I have built 11+ internet products and businesses from zero, bootstrapped with my own capital — from content and music platforms to online food ordering, bulk SMS and B2B supply chains.",
     ctaContact: "Get in touch",
     ctaResume: "Download CV",
     trust: "No outside investors — everything bootstrapped",
@@ -32,7 +32,7 @@ const en: Dict = {
     title: "About me",
     lead: "A product builder, not just a manager.",
     body1:
-      "I started in 2009 with an entertainment and music content site, and in every venture since I have been both the founder and the product lead — from idea and wireframe to revenue model, delivery team and value chain.",
+      "I started in 2008 with an entertainment and music content site, and in every venture since I have been both the founder and the product lead — from idea and wireframe to revenue model, delivery team and value chain: download portals, subtitle software, food ordering, B2B supply chains.",
     body2:
       "My graduate work in business management (MBA and DBA) taught me that sound decisions under pressure come from market-gap analysis and risk management, not adrenaline. Rebranding FerzFood into D-Q, and building Ferzmarket's B2B supply chain for retailers, are both examples of that approach.",
     more: "My full journey",
@@ -40,10 +40,10 @@ const en: Dict = {
   facts: {
     title: "At a glance",
     items: [
-      { value: 10, suffix: "+", label: "digital products and startups" },
-      { value: 14, suffix: "+", label: "years of experience since 2009" },
-      { value: 8, suffix: "", label: "founder roles" },
-      { value: 100, suffix: "%", label: "self-funded, no outside investors" },
+      { value: 11, suffix: "+", label: "digital products and businesses" },
+      { value: 17, suffix: "+", label: "years of experience since 2008" },
+      { value: 9, suffix: "", label: "founder roles" },
+      { value: 300, suffix: "K", label: "registered users on my largest product" },
     ],
   },
   values: {
@@ -66,7 +66,7 @@ const en: Dict = {
   },
   experience: {
     title: "Career path",
-    subtitle: "Ten products, 2009 to today — newest first.",
+    subtitle: "Eleven ventures, 2008 to today — newest first.",
     founder: "Founder",
     productManager: "Product Manager",
   },
@@ -76,8 +76,10 @@ const en: Dict = {
   },
   projects: {
     title: "Projects & startups",
-    subtitle: "From content platforms to B2B supply-chain tooling.",
+    subtitle: "From content platforms to B2B supply-chain tooling — click any card for details.",
     visit: "Visit site",
+    detailsOpen: "More details",
+    detailsClose: "Close details",
   },
   contact: {
     title: "Let's talk",
@@ -96,6 +98,8 @@ const en: Dict = {
     or: "Or reach me directly:",
     phoneLabel: "Call",
     emailLabel: "Email directly",
+    telegramLabel: "Telegram",
+    instagramLabel: "Instagram",
   },
   cta: {
     title: "Let's build your next project together",

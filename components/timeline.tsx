@@ -7,7 +7,7 @@ import { Reveal } from "@/components/reveal";
 
 /** Vertical career timeline, newest venture first, scroll-revealed. */
 export function Timeline({ limit }: { limit?: number }) {
-  const { locale, t } = useI18n();
+  const { locale } = useI18n();
   const items = limit ? ventures.slice(0, limit) : ventures;
 
   return (
@@ -26,13 +26,18 @@ export function Timeline({ limit }: { limit?: number }) {
           <Reveal delay={Math.min(i * 0.05, 0.25)}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="text-lg font-extrabold">{v.name}</h3>
-              <span dir="ltr" className="text-sm font-semibold text-accent">
-                {v.domain}
-              </span>
+              {v.domain ? (
+                <span dir="ltr" className="text-sm font-medium text-muted-foreground">
+                  {v.domain}
+                </span>
+              ) : null}
               <Badge tone="gold">
                 <span dir="ltr">{v.years[locale]}</span>
               </Badge>
             </div>
+            <p className="mt-1 text-xs font-semibold text-accent">
+              {v.metrics[locale]}
+            </p>
             <p className="mt-1 max-w-prose text-sm font-light text-muted-foreground">
               {v.desc[locale]}
             </p>

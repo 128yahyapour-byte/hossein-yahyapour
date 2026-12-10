@@ -82,3 +82,11 @@ export const SendIcon = (p: IconProps) => (
     <path d="M22 2 15 22l-4-9-9-4Z" />
   </svg>
 );
+
+export const InstagramIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+);

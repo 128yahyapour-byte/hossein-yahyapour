@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { contact } from "@/lib/data";
 import { withBase } from "@/lib/utils";
-import { MailIcon, PhoneIcon } from "@/components/ui/icons";
+import { MailIcon, PhoneIcon, SendIcon, InstagramIcon } from "@/components/ui/icons";
 
 export function Footer() {
   const { locale, t } = useI18n();
@@ -63,6 +63,28 @@ export function Footer() {
               >
                 <MailIcon width={15} height={15} />
                 <span dir="ltr">{contact.email}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-accent"
+              >
+                <SendIcon width={15} height={15} />
+                <span dir="ltr">{`@${contact.telegramHandle}`}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-accent"
+              >
+                <InstagramIcon width={15} height={15} />
+                <span dir="ltr">{`@${contact.instagramHandle}`}</span>
               </a>
             </li>
           </ul>
