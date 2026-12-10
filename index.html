@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسین یحیی‌پور — استراتژیست توسعه کسب‌وکار</title>
+<meta name="description" content="رزومه و سابقه حسین یحیی‌پور، مدیر کسب‌وکارهای اینترنتی، مؤسس بیش از ده استارتاپ ایرانی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAF9F5;
+    --ink: #1F232B;
+    --ink-soft: #4C525E;
+    --lapis: #24408E;
+    --turquoise: #0E8F84;
+    --tile: #DCEAE6;
+    --sand: #EFEAE0;
+    --line: #DDD8CC;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.9;
+    font-weight: 400;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Hero ---------- */
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 72px 0 56px;
+  }
+
+  .identity {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 9vw, 5.6rem);
+    line-height: 1.05;
+    color: var(--lapis);
+    letter-spacing: -0.5px;
+  }
+
+  .degrees {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--turquoise);
+    white-space: nowrap;
+  }
+
+  .role {
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    font-weight: 500;
+    margin: 10px 0 28px;
+    color: var(--ink);
+  }
+
+  .role .dot { color: var(--turquoise); }
+
+  .summary {
+    max-width: 62ch;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+
+  .summary strong { font-weight: 500; color: var(--ink); }
+
+  .contact {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact a:hover, .contact a:focus-visible {
+    border-color: var(--turquoise);
+    color: var(--turquoise);
+  }
+
+  .contact .ltr { direction: ltr; unicode-bidi: isolate; font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0 8px; }
+
+  h2 {
+    font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+    font-weight: 400;
+    font-size: 1.9rem;
+    color: var(--ink);
+    margin-bottom: 30px;
+    padding-inline-start: 14px;
+    border-inline-start: 5px solid var(--turquoise);
+    line-height: 1.3;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 36px;
+  }
+
+  .skill h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lapis);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--sand);
+  }
+
+  .skill ul { list-style: none; }
+
+  .skill li {
+    position: relative;
+    padding-inline-start: 16px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+  }
+
+  .skill li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.85em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--turquoise);
+  }
+
+  /* ---------- Ventures ---------- */
+  .ventures {
+    list-style: none;
+    position: relative;
+    padding-inline-start: 26px;
+  }
+
+  .ventures::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 5px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .ventures li {
+    position: relative;
+    padding-bottom: 34px;
+  }
+
+  .ventures li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -26px;
+    top: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--turquoise);
+  }
+
+  .v-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .v-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .v-domain {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-size: 0.9rem;
+    color: var(--turquoise);
+    font-weight: 500;
+  }
+
+  .v-years {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--paper);
+    background: var(--lapis);
+    border-radius: 4px;
+    padding: 1px 10px;
+  }
+
+  .v-desc {
+    font-size: 0.98rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    max-width: 60ch;
+  }
+
+  .v-role {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--lapis);
+    background: var(--tile);
+    border-radius: 4px;
+    padding: 2px 10px;
+  }
+
+  .v-role.owner { color: #7A5A00; background: #F3E9CF; }
+
+  /* ---------- Note ---------- */
+  .note {
+    margin: 56px 0 8px;
+    padding: 28px 32px;
+    background: var(--sand);
+    border-inline-start: 4px solid var(--lapis);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .note p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 70ch;
+  }
+
+  .note strong { font-weight: 700; color: var(--ink); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding: 36px 0 56px;
+    text-align: center;
+  }
+
+  footer .cta {
+    font-family: 'Lalezar', sans-serif;
+    font-size: 1.5rem;
+    color: var(--lapis);
+    margin-bottom: 10px;
+  }
+
+  footer p { font-size: 0.9rem; font-weight: 300; color: var(--ink-soft); }
+
+  footer a { color: var(--turquoise); text-decoration: none; font-weight: 500; }
+  footer a:hover { text-decoration: underline; }
+
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  :focus-visible {
+    outline: 2px solid var(--turquoise);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    header { padding: 48px 0 40px; }
+    .skills { grid-template-columns: 1fr; gap: 28px; }
+    section { padding: 44px 0 4px; }
+    .note { padding: 22px 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .contact a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="identity">
+    <h1>حسین یحیی‌پور</h1>
+    <span class="degrees">MBA / DBA</span>
+  </div>
+  <p class="role">مدیر کسب‌وکارهای اینترنتی <span class="dot">•</span> استراتژیست توسعه کسب‌وکار <span class="dot">•</span> مدیر محصول</p>
+  <p class="summary">
+    مدیر ارشد کسب‌وکارهای اینترنتی با تحصیلات <strong>MBA</strong> و <strong>DBA</strong> در مدیریت؛
+    سابقه اثبات‌شده در طراحی مدل‌های درآمدی، مدیریت چرخه حیات استارتاپ‌ها، رهبری فرآیندهای بازسازی برند
+    و تبدیل چالش‌های بازار به فرصت. متخصص استراتژی، مدیریت ریسک و تصمیم‌گیری هوشمندانه در نقاط بحران.
+  </p>
+  <div class="contact">
+    <a href="tel:+989358424402"><span>تماس</span> <span class="ltr">0935 842 4402</span></a>
+    <a href="mailto:Yahyapour128@gmail.com"><span>ایمیل</span> <span class="ltr">Yahyapour128@gmail.com</span></a>
+  </div>
+</header>
+
+<section class="wrap" aria-labelledby="skills-title">
+  <h2 id="skills-title">مهارت‌های کلیدی</h2>
+  <div class="skills">
+    <div class="skill">
+      <h3>مدیریت استراتژیک کسب‌وکار</h3>
+      <ul>
+        <li>تدوین برنامه‌های پنج‌ساله کسب‌وکار</li>
+        <li>تحلیل شکاف بازار</li>
+        <li>مدیریت ریسک و خروج استراتژیک</li>
+        <li>مدیریت مدل‌های درآمدی</li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h3>عملیات و مدیریت اجرایی</h3>
+      <ul>
+        <li>مدیریت تیم‌های اجرایی</li>
+        <li>تدوین فرآیندهای عملیاتی استارتاپ</li>
+        <li>مدیریت تولید محتوا</li>
+        <li>مدیریت زنجیره ارزش</li>
+      </ul>
+    </div>
+    <div class="skill">
+      <h3>فنی و طراحی محصول</h3>
+      <ul>
+        <li>طراحی وایرفریم اولیه اپلیکیشن</li>
+        <li>مدیریت توسعه وب‌سایت</li>
+        <li>ابزارهای تحلیل داده و اتوماسیون</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="ventures-title">
+  <h2 id="ventures-title">تجربیات حرفه‌ای — از ۱۳۸۸ تا امروز</h2>
+  <ul class="ventures">
+    <li>
+      <div class="v-top"><span class="v-name">بیاتوییس</span><span class="v-domain">Bia2Yes.ir</span><span class="v-years">۱۳۸۸–۱۳۹۵</span></div>
+      <p class="v-desc">ارائه محتوای سرگرمی و موسیقی</p>
+      <span class="v-role owner">مؤسس و مدیر محتوا</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">پاتوق دانلود</span><span class="v-domain">PatoghDL.com</span><span class="v-years">۱۳۹۱–۱۴۰۲</span></div>
+      <p class="v-desc">راه‌اندازی و ارائه محتوای دیجیتال</p>
+      <span class="v-role owner">مؤسس و مدیر محصول</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">پاتوق باکس</span><span class="v-domain">PatoghBux.com</span><span class="v-years">۱۳۸۹–۱۳۹۱</span></div>
+      <p class="v-desc">پلتفرم تبلیغات مبتنی بر تعامل کاربر</p>
+      <span class="v-role owner">مؤسس و مدیر محصول</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">زیریاب</span><span class="v-domain">Ziryab</span><span class="v-years">۱۳۹۰–۱۳۹۵</span></div>
+      <p class="v-desc">نرم‌افزار جمع‌آوری و مدیریت زیرنویس‌ها از سطح اینترنت</p>
+      <span class="v-role owner">مؤسس</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">فرزفود</span><span class="v-domain">FerzFood.com</span><span class="v-years">۱۳۹۴–۱۳۹۹</span></div>
+      <p class="v-desc">نرم‌افزار فروش آنلاین غذا</p>
+      <span class="v-role owner">مؤسس و مدیر محصول</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">فرزمارکت</span><span class="v-domain">Ferzmarket.ir</span><span class="v-years">۱۳۹۵</span></div>
+      <p class="v-desc">راهکار B2B در زنجیره تأمین؛ ارتباط با خرده‌فروش‌ها</p>
+      <span class="v-role owner">مؤسس</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">اساکارت</span><span class="v-domain">Asacart.ir</span><span class="v-years">۱۳۹۶</span></div>
+      <p class="v-desc">پلتفرم دریافت تخفیف آنی از فروشگاه‌های طرف قرارداد</p>
+      <span class="v-role">مدیر محصول</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">ایران ۰۹</span><span class="v-domain">09iran.ir</span><span class="v-years">۱۳۹۹</span></div>
+      <p class="v-desc">پلتفرم فروش آنلاین شارژ</p>
+      <span class="v-role owner">مؤسس</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">کمپ اسمس</span><span class="v-domain">CompSMS.ir</span><span class="v-years">۱۳۹۹</span></div>
+      <p class="v-desc">پلتفرم ارسال خدمات پیامک و کمپین انبوه محصولات</p>
+      <span class="v-role">مدیر محصول</span>
+    </li>
+    <li>
+      <div class="v-top"><span class="v-name">دیکو</span><span class="v-domain">D-Q.shop</span><span class="v-years">۱۳۹۹</span></div>
+      <p class="v-desc">بازیابی و ریبرندینگ نرم‌افزار فرزفود و توسعه در تمام محصولات</p>
+      <span class="v-role owner">مؤسس</span>
+    </li>
+  </ul>
+
+  <aside class="note">
+    <p>
+      <strong>یادداشت:</strong> استارتاپ‌هایی که با عنوان «مؤسس» در این رزومه ذکر شده‌اند، با سرمایه شخصی راه‌اندازی شده‌اند و
+      بدون حمایت مالی سرمایه‌گذاران هستند. مشارکت‌ها در پروژه‌های دیگری با عنوان «مشاور» یا «همکار» در این رزومه ذکر نشده است.
+    </p>
+  </aside>
+</section>
+
+<footer>
+  <p class="cta">همکاری یا مشاوره می‌خواهید؟</p>
+  <p>
+    <a href="tel:+989358424402"><span class="ltr">0935 842 4402</span></a>
+    &nbsp;|&nbsp;
+    <a href="mailto:Yahyapour128@gmail.com"><span class="ltr">Yahyapour128@gmail.com</span></a>
+  </p>
+</footer>
+
+</body>
+</html>
