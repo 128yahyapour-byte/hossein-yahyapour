@@ -427,6 +427,20 @@
     color: rgba(154, 163, 212, 0.6);
   }
 
+  footer .fine .doc-link {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--panel-line);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  footer .fine .doc-link:hover,
+  footer .fine .doc-link:focus-visible {
+    color: var(--turquoise);
+    border-bottom-color: var(--turquoise);
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 760px) {
     .skills { grid-template-columns: 1fr; }
@@ -607,7 +621,11 @@
     <a href="tel:+989358424402"><span class="ltr">0935 842 4402</span></a>
     <a href="mailto:Yahyapour128@gmail.com"><span class="ltr">Yahyapour128@gmail.com</span></a>
   </div>
-  <p class="fine">© حسین یحیی‌پور</p>
+  <p class="fine">
+    © حسین یحیی‌پور
+    <span aria-hidden="true"> · </span>
+    <a href="docs/design-system.md" class="doc-link">سند طراحی و سیستم دیزاین</a>
+  </p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
