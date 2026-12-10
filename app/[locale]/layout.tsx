@@ -5,8 +5,6 @@ import "../globals.css";
 import { LocaleProvider } from "@/lib/i18n";
 import { isLocale } from "@/lib/locales";
 import { ThemeProvider, themeInitScript } from "@/lib/theme";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import fa from "@/lib/dictionaries/fa";
 import en from "@/lib/dictionaries/en";
 import { contact } from "@/lib/data";
@@ -97,7 +95,7 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans">
+      <body className="font-sans h-[100dvh] overflow-hidden">
         <ThemeProvider>
           <LocaleProvider locale={locale}>
             <a
@@ -106,9 +104,7 @@ export default async function LocaleLayout({
             >
               {t.skip}
             </a>
-            <Navbar />
-            <main id="content">{children}</main>
-            <Footer />
+            {children}
           </LocaleProvider>
         </ThemeProvider>
       </body>
