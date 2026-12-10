@@ -1,0 +1,50 @@
+"use client";
+
+import { useI18n } from "@/lib/i18n";
+import { ventures } from "@/lib/data";
+import { Badge } from "@/components/ui/card";
+import { Reveal } from "@/components/reveal";
+
+/** Vertical career timeline, newest venture first, scroll-revealed. */
+export function Timeline({ limit }: { limit?: number }) {
+  const { locale, t } = useI18n();
+  const items = limit ? ventures.slice(0, limit) : ventures;
+
+  return (
+    <ol className="relative space-y-10 ps-8">
+      {/* Rail */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-2 start-[7px] w-0.5 rounded bg-border"
+      />
+      {items.map((v, i) => (
+        <li key={v.slug} className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute -start-8 top-2 size-3.5 rounded-full border-[3px] border-accent bg-background shadow-[0_0_0_4px_var(--accent-soft)]"
+          />
+          <Reveal delay={Math.min(i * 0.05, 0.25)}>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="text-lg font-extrabold">{v.name}</h3>
+              <span dir="ltr" className="text-sm font-semibold text-accent">
+                {v.domain}
+              </span>
+              <Badge tone="gold">
+                <span dir="ltr">{v.years[locale]}</span>
+              </Badge>
+            </div>
+            <p className="mt-1 max-w-prose text-sm font-light text-muted-foreground">
+              {v.desc[locale]}
+            </p>
+            <Badge
+              tone={v.role === "founder" ? "gold" : "accent"}
+              className="mt-3"
+            >
+              {v.roleLabel[locale]}
+            </Badge>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  );
+}
