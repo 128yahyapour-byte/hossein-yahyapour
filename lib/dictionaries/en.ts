@@ -66,7 +66,7 @@ const en: Dict = {
   },
   experience: {
     title: "Career path",
-    subtitle: "Eleven ventures, 2008 to today — newest first.",
+    subtitle: "Eleven ventures, 2008 to today — oldest first.",
     founder: "Founder",
     productManager: "Product Manager",
   },

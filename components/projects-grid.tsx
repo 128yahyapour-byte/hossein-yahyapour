@@ -92,9 +92,11 @@ function ProjectCard({ venture, index }: { venture: Venture; index: number }) {
   );
 }
 
-/** Venture cards grid. */
+/** Venture cards grid, oldest first so the journey reads chronologically. */
 export function ProjectsGrid({ limit }: { limit?: number }) {
-  const items = limit ? ventures.slice(0, limit) : ventures;
+  const items = (limit ? ventures.slice(0, limit) : ventures).sort(
+    (a, b) => a.startYear - b.startYear
+  );
 
   return (
     <div className="grid gap-5 sm:grid-cols-2">

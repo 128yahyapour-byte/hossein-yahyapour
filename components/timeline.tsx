@@ -8,7 +8,10 @@ import { Reveal } from "@/components/reveal";
 /** Vertical career timeline, newest venture first, scroll-revealed. */
 export function Timeline({ limit }: { limit?: number }) {
   const { locale } = useI18n();
-  const items = limit ? ventures.slice(0, limit) : ventures;
+  // Oldest first, so a visitor can follow the founder's journey from the start.
+  const items = (limit ? ventures.slice(0, limit) : ventures).sort(
+    (a, b) => a.startYear - b.startYear
+  );
 
   return (
     <ol className="relative space-y-10 ps-8">
