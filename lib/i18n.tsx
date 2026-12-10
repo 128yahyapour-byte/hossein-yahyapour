@@ -3,10 +3,9 @@
 import { createContext, useContext } from "react";
 import fa from "./dictionaries/fa";
 import en from "./dictionaries/en";
+import type { Locale } from "./locales";
 
-export const locales = ["fa", "en"] as const;
-export type Locale = (typeof locales)[number];
-
+export type { Locale };
 export type Dict = typeof fa;
 
 const dictionaries: Record<Locale, Dict> = { fa, en };
@@ -31,8 +30,4 @@ export function LocaleProvider({
 
 export function useI18n() {
   return useContext(Ctx);
-}
-
-export function isLocale(value: string): value is Locale {
-  return (locales as readonly string[]).includes(value);
 }
