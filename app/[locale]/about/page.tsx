@@ -39,7 +39,7 @@ export default async function AboutPage({
             alt={t.hero.name}
             width={1100}
             height={1560}
-            className="h-56 w-44 shrink-0 rounded-2xl border border-border bg-card object-cover object-top shadow-card sm:h-72 sm:w-56"
+            className="h-56 w-44 shrink-0 object-cover object-top sm:h-72 sm:w-56"
           />
           <div>
             <p className="text-sm font-medium text-accent">{t.aboutTeaser.title}</p>
