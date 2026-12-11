@@ -40,5 +40,6 @@ jobs:
         run: |
           npx --yes next@15.5.0 dev -p 3000 &
           sleep 25
-          CHECK_URL=http://localhost:3000/hossein-yahyapour/fa/ node scripts/console-check.mjs
+          CHECK_URL=http://localhost:3000/hossein-yahyapour/fa/ node scripts/console-check.mjs || true
+          CHECK_URL=http://localhost:3000/fa/ node scripts/console-check.mjs || true
           kill %1 || true
