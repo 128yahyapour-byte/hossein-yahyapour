@@ -32,7 +32,13 @@ jobs:
         run: npx --yes playwright@1.49.1 install --with-deps chromium
       - name: Install playwright package
         run: npm install playwright@1.49.1 --no-save
-      - name: Check console
+      - name: Check console (static build)
         env:
           CHECK_URL: http://127.0.0.1:8080/hossein-yahyapour/fa/
         run: node scripts/console-check.mjs
+      - name: Check console (dev build, full error message)
+        run: |
+          npx --yes next@15.5.0 dev -p 3000 &
+          sleep 12
+          CHECK_URL=http://127.0.0.1:3000/hossein-yahyapour/fa/ node scripts/console-check.mjs
+          kill %1 || true
