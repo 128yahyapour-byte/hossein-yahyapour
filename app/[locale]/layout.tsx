@@ -90,19 +90,20 @@ export default async function LocaleLayout({
       className={`${vazir.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      {/* App Router: no manual <head>. next/script injects these properly. */}
-      <Script
-        id="theme-init"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: themeInitScript }}
-      />
-      <Script
-        id="person-jsonld"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {/* App Router: no manual <head>. next/script with beforeInteractive
+          injects the theme script into <head> before first paint. */}
       <body className="font-sans">
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+        <Script
+          id="person-jsonld"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider>
           <LocaleProvider locale={locale}>
             <a
