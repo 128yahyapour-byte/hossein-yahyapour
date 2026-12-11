@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/section-header";
 import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/card";
 import { personal } from "@/lib/data";
+import { withBase } from "@/lib/utils";
 import type { Locale } from "@/lib/locales";
 import fa from "@/lib/dictionaries/fa";
 import en from "@/lib/dictionaries/en";
@@ -32,16 +33,27 @@ export default async function AboutPage({
     <div className="mx-auto max-w-4xl px-5 py-14 sm:py-20">
       {/* Editorial opening */}
       <Reveal>
-        <p className="text-sm font-medium text-accent">{t.aboutTeaser.title}</p>
-        <h1 className="mt-3 text-3xl font-black leading-snug tracking-tight sm:text-4xl">
-          {t.aboutTeaser.lead}
-        </h1>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Badge tone="neutral">{personal.born[locale]}</Badge>
-          <Badge tone="neutral">{personal.based[locale]}</Badge>
-          <Badge tone="gold">
-            <span dir="ltr">MBA / DBA</span>
-          </Badge>
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-start">
+          <img
+            src={withBase("/avatar.png")}
+            alt={t.hero.name}
+            width={2582}
+            height={3662}
+            className="h-56 w-44 shrink-0 rounded-2xl border border-border bg-card object-cover object-top shadow-card sm:h-72 sm:w-56"
+          />
+          <div>
+            <p className="text-sm font-medium text-accent">{t.aboutTeaser.title}</p>
+            <h1 className="mt-3 text-3xl font-black leading-snug tracking-tight sm:text-4xl">
+              {t.aboutTeaser.lead}
+            </h1>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Badge tone="neutral">{personal.born[locale]}</Badge>
+              <Badge tone="neutral">{personal.based[locale]}</Badge>
+              <Badge tone="gold">
+                <span dir="ltr">MBA / DBA</span>
+              </Badge>
+            </div>
+          </div>
         </div>
       </Reveal>
       <Reveal delay={0.08}>

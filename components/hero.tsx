@@ -1,7 +1,8 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import { monogram, contact } from "@/lib/data";
+import { contact } from "@/lib/data";
+import { withBase } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { MailIcon } from "@/components/ui/icons";
@@ -55,19 +56,16 @@ export function Hero() {
           </HeroReveal>
         </div>
 
-        {/* Monogram avatar (placeholder until a professional photo is added) */}
+        {/* Professional portrait (public/avatar.png) */}
         <HeroReveal delay={0.2}>
-          <div
-            aria-hidden="true"
-            className="flex h-36 w-36 items-center justify-center rounded-3xl border border-border bg-card shadow-lift sm:h-44 sm:w-44"
-          >
-            <span
-              dir="ltr"
-              className="bg-gradient-to-br from-accent to-blue-500 bg-clip-text text-5xl font-black text-transparent sm:text-6xl"
-            >
-              {monogram.initials[locale]}
-            </span>
-          </div>
+          <img
+            src={withBase("/avatar.png")}
+            alt={t.hero.name}
+            width={2582}
+            height={3662}
+            loading="eager"
+            className="h-72 w-56 rounded-3xl border border-border bg-card object-cover object-top shadow-lift sm:h-96 sm:w-72 lg:h-[26rem] lg:w-80"
+          />
         </HeroReveal>
       </div>
 
