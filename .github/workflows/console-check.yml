@@ -22,9 +22,11 @@ jobs:
         run: |
           npm install
           npm run build
-      - name: Serve out/
+      - name: Serve out/ under the base path (as GitHub Pages does)
         run: |
-          npx --yes http-server out -p 8080 --silent &
+          mkdir -p stage/hossein-yahyapour
+          cp -r out/. stage/hossein-yahyapour/
+          npx --yes http-server stage -p 8080 --silent &
           sleep 3
       - name: Install Chromium
         run: npx --yes playwright@1.49.1 install --with-deps chromium
