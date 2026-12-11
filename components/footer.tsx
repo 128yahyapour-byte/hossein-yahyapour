@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { contact } from "@/lib/data";
-import { withBase } from "@/lib/utils";
 import { MailIcon, PhoneIcon, SendIcon, InstagramIcon } from "@/components/ui/icons";
 
 export function Footer() {
@@ -101,12 +100,6 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-muted-foreground/70">
           <p>{t.footer.rights}</p>
-          <a
-            href={withBase("/docs/design-system.md")}
-            className="border-b border-border pb-0.5 transition-colors hover:border-accent hover:text-accent"
-          >
-            {t.footer.design}
-          </a>
         </div>
       </div>
     </footer>
