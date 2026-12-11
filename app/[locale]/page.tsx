@@ -65,25 +65,25 @@ export default async function HomePage({
         <SkillsGrid />
       </section>
 
-      {/* Experience preview */}
+      {/* Experience — full chronological timeline on the index */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <SectionHeader title={t.experience.title} subtitle={t.experience.subtitle} />
-        <Timeline limit={3} />
+        <Timeline />
         <Reveal>
           <Button
-            href={`/${locale}/experience/`}
+            href={`/${locale}/projects/`}
             variant="ghost"
             className="mt-10 px-0 hover:bg-transparent hover:underline"
           >
-            {t.nav.experience}
+            {t.nav.projects}
           </Button>
         </Reveal>
       </section>
 
-      {/* Projects preview */}
+      {/* Projects — full narrative showcase */}
       <section className="mx-auto max-w-6xl px-5 pb-4">
         <SectionHeader title={t.projects.title} subtitle={t.projects.subtitle} />
-        <ProjectsGrid limit={4} />
+        <ProjectsGrid limit={6} />
         <Reveal>
           <Button
             href={`/${locale}/projects/`}

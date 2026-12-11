@@ -66,7 +66,7 @@ const en: Dict = {
   },
   experience: {
     title: "Career path",
-    subtitle: "Eleven ventures, 2008 to today — oldest first.",
+    subtitle: "A chronological ledger of every role and venture since 2008 — periods, positions and key numbers.",
     founder: "Founder",
     productManager: "Product Manager",
   },
@@ -76,7 +76,7 @@ const en: Dict = {
   },
   projects: {
     title: "Projects & startups",
-    subtitle: "From content platforms to B2B supply-chain tooling — click any card for details.",
+    subtitle: "Each product with its full story — click any card to open it.",
     visit: "Visit site",
     detailsOpen: "More details",
     detailsClose: "Close details",
