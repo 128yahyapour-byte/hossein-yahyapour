@@ -39,6 +39,6 @@ jobs:
       - name: Check console (dev build, full error message)
         run: |
           npx --yes next@15.5.0 dev -p 3000 &
-          sleep 12
-          CHECK_URL=http://127.0.0.1:3000/hossein-yahyapour/fa/ node scripts/console-check.mjs
+          sleep 25
+          CHECK_URL=http://localhost:3000/hossein-yahyapour/fa/ node scripts/console-check.mjs
           kill %1 || true
