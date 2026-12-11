@@ -83,16 +83,7 @@ export default async function HomePage({
       {/* Projects — full narrative showcase */}
       <section className="mx-auto max-w-6xl px-5 pb-4">
         <SectionHeader title={t.projects.title} subtitle={t.projects.subtitle} />
-        <ProjectsGrid limit={6} />
-        <Reveal>
-          <Button
-            href={`/${locale}/projects/`}
-            variant="ghost"
-            className="mt-10 px-0 hover:bg-transparent hover:underline"
-          >
-            {t.nav.projects}
-          </Button>
-        </Reveal>
+        <ProjectsGrid />
       </section>
 
       <div className="mx-auto max-w-6xl px-5 py-16">
