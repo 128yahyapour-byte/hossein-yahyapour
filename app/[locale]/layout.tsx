@@ -89,14 +89,13 @@ export default async function LocaleLayout({
       className={`${vazir.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Apply the saved/system theme before first paint (no flash). */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
+      {/* App Router: no manual <head>. React 19 hoists these scripts; the
+          theme script runs before first paint to avoid a flash. */}
+      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <body className="font-sans">
         <ThemeProvider>
           <LocaleProvider locale={locale}>
