@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Vazirmatn, Inter } from "next/font/google";
 import "../globals.css";
@@ -89,11 +90,16 @@ export default async function LocaleLayout({
       className={`${vazir.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
-      {/* App Router: no manual <head>. React 19 hoists these scripts; the
-          theme script runs before first paint to avoid a flash. */}
-      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      <script
+      {/* App Router: no manual <head>. next/script injects these properly. */}
+      <Script
+        id="theme-init"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{ __html: themeInitScript }}
+      />
+      <Script
+        id="person-jsonld"
         type="application/ld+json"
+        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <body className="font-sans">
