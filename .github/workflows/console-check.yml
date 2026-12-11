@@ -28,6 +28,8 @@ jobs:
           sleep 3
       - name: Install Chromium
         run: npx --yes playwright@1.49.1 install --with-deps chromium
+      - name: Install playwright package
+        run: npm install playwright@1.49.1 --no-save
       - name: Check console
         env:
           CHECK_URL: http://127.0.0.1:8080/hossein-yahyapour/fa/
