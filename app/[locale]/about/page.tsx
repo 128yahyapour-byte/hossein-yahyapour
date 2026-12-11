@@ -35,10 +35,10 @@ export default async function AboutPage({
       <Reveal>
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-start">
           <img
-            src={withBase("/avatar.png")}
+            src={withBase("/avatar.webp")}
             alt={t.hero.name}
-            width={2582}
-            height={3662}
+            width={1100}
+            height={1560}
             className="h-56 w-44 shrink-0 rounded-2xl border border-border bg-card object-cover object-top shadow-card sm:h-72 sm:w-56"
           />
           <div>

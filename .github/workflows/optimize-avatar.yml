@@ -1,0 +1,35 @@
+name: Optimize avatar
+
+# Converts public/avatar.png into a slim public/avatar.webp and removes the
+# PNG. No-ops when the PNG is gone, so it is safe on every push.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Convert to WebP
+        run: |
+          npm install sharp --no-save
+          node scripts/optimize-avatar.mjs
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          if git diff --cached --quiet; then
+            echo "No avatar changes to commit."
+          else
+            git commit -m "Optimize avatar image"
+            git push
+          fi

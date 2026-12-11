@@ -59,10 +59,10 @@ export function Hero() {
         {/* Professional portrait (public/avatar.png) */}
         <HeroReveal delay={0.2}>
           <img
-            src={withBase("/avatar.png")}
+            src={withBase("/avatar.webp")}
             alt={t.hero.name}
-            width={2582}
-            height={3662}
+            width={1100}
+            height={1560}
             loading="eager"
             className="h-72 w-56 rounded-3xl border border-border bg-card object-cover object-top shadow-lift sm:h-96 sm:w-72 lg:h-[26rem] lg:w-80"
           />
