@@ -25,7 +25,7 @@ function ProjectCard({ venture, index }: { venture: Venture; index: number }) {
           className="relative flex h-28 w-full items-center justify-center bg-gradient-to-br from-accent/15 via-blue-500/10 to-transparent px-4 transition-colors hover:from-accent/25"
         >
           <span className="bg-gradient-to-br from-accent to-blue-500 bg-clip-text text-2xl font-black text-transparent">
-            {v.name}
+            {locale === "en" ? v.nameEn : v.name}
           </span>
           <Badge
             tone={v.role === "founder" ? "gold" : "accent"}
@@ -37,7 +37,9 @@ function ProjectCard({ venture, index }: { venture: Venture; index: number }) {
 
         <div className="flex flex-1 flex-col p-5">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="text-base font-extrabold">{v.name}</h3>
+            <h3 className="text-base font-extrabold">
+              {locale === "en" ? v.nameEn : v.name}
+            </h3>
             <Badge tone="neutral" className="ms-auto">
               <span dir="ltr">{v.years[locale]}</span>
             </Badge>

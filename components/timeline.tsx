@@ -28,7 +28,9 @@ export function Timeline({ limit }: { limit?: number }) {
           />
           <Reveal delay={Math.min(i * 0.05, 0.25)}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-lg font-extrabold">{v.name}</h3>
+              <h3 className="text-lg font-extrabold">
+                {locale === "en" ? v.nameEn : v.name}
+              </h3>
               {v.domain ? (
                 <span dir="ltr" className="text-sm font-medium text-muted-foreground">
                   {v.domain}

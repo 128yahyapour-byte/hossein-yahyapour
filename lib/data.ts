@@ -1,6 +1,8 @@
 export type Venture = {
   slug: string;
+  /** Persian brand name (fa) and Latin brand name (en). */
   name: string;
+  nameEn: string;
   /** Internet address, shown as plain text (no links, per owner's request). */
   domain?: string;
   /** Jalali period label, as on the résumé. */
@@ -20,6 +22,7 @@ export const ventures: Venture[] = [
   {
     slug: "d-q",
     name: "دیکو",
+    nameEn: "D-Q",
     domain: "D-Q.shop",
     years: { fa: "۱۳۹۹", en: "2020" },
     startYear: 1399,
@@ -38,6 +41,7 @@ export const ventures: Venture[] = [
   {
     slug: "asacart",
     name: "اساکارت",
+    nameEn: "Asacart",
     domain: "Asacart.ir",
     years: { fa: "۱۳۹۶", en: "2017" },
     startYear: 1396,
@@ -56,6 +60,7 @@ export const ventures: Venture[] = [
   {
     slug: "ferzmarket",
     name: "فرزمارکت",
+    nameEn: "FerzMarket",
     domain: "Ferzmarket.com",
     years: { fa: "۱۳۹۵", en: "2016" },
     startYear: 1395,
@@ -74,6 +79,7 @@ export const ventures: Venture[] = [
   {
     slug: "ferzfood",
     name: "فرزفود",
+    nameEn: "FerzFood",
     domain: "FerzFooD.com",
     years: { fa: "۱۳۹۴–۱۳۹۹", en: "2015–2020" },
     startYear: 1394,
@@ -92,6 +98,7 @@ export const ventures: Venture[] = [
   {
     slug: "campsms",
     name: "اردوگاه پیامک",
+    nameEn: "CampSMS",
     domain: "Campsms.com",
     years: { fa: "۱۳۹۳", en: "2014" },
     startYear: 1393,
@@ -110,6 +117,7 @@ export const ventures: Venture[] = [
   {
     slug: "ziryab",
     name: "زیریاب",
+    nameEn: "Ziryab",
     years: { fa: "۱۳۹۱–۱۳۹۵", en: "2012–2016" },
     startYear: 1391,
     metrics: { fa: "۵۰ هزار+ کاربر", en: "50K+ users" },
@@ -127,6 +135,7 @@ export const ventures: Venture[] = [
   {
     slug: "09iran",
     name: "ایران ۰۹",
+    nameEn: "09 Iran",
     domain: "09iran.ir",
     years: { fa: "۱۳۹۰–۱۳۹۲", en: "2011–2013" },
     startYear: 1390,
@@ -145,6 +154,7 @@ export const ventures: Venture[] = [
   {
     slug: "patoghbux",
     name: "پاتوق باکس",
+    nameEn: "PatoghBux",
     domain: "Patoghbux.com",
     years: { fa: "۱۳۹۰–۱۳۹۱", en: "2011–2012" },
     startYear: 1390,
@@ -163,6 +173,7 @@ export const ventures: Venture[] = [
   {
     slug: "vpn",
     name: "سرویس VIP",
+    nameEn: "VIP Service",
     years: { fa: "۱۳۸۸–۱۳۹۱", en: "2009–2012" },
     startYear: 1388,
     metrics: { fa: "۲ هزار+ مشتری در ماه", en: "2K+ customers/month" },
@@ -180,6 +191,7 @@ export const ventures: Venture[] = [
   {
     slug: "patoghdl",
     name: "پاتوق دانلود",
+    nameEn: "Patogh-DL",
     domain: "Patogh-DL.com",
     years: { fa: "۱۳۸۸–۱۳۹۳", en: "2009–2014" },
     startYear: 1388,
@@ -201,6 +213,7 @@ export const ventures: Venture[] = [
   {
     slug: "bia2yes",
     name: "بیاتویس",
+    nameEn: "Bia2Yes",
     domain: "Bia2Yes.ir",
     years: { fa: "۱۳۸۷–۱۳۸۹", en: "2008–2010" },
     startYear: 1387,

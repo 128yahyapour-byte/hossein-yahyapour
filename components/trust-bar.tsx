@@ -5,6 +5,7 @@ import { ventures } from "@/lib/data";
 
 /** Soft marquee of the venture names — the résumé's own trust bar. */
 export function TrustBar() {
+  const { locale } = useI18n();
   const items = [...ventures, ...ventures]; // duplicated for a seamless loop
 
   return (
@@ -22,7 +23,9 @@ export function TrustBar() {
               dir="ltr"
               className="flex items-baseline gap-2 whitespace-nowrap rounded-xl border border-border bg-card px-5 py-2.5 text-sm shadow-card"
             >
-              <span className="font-bold">{v.name}</span>
+              <span className="font-bold">
+                {locale === "en" ? v.nameEn : v.name}
+              </span>
               {v.domain ? (
                 <span className="text-xs text-muted-foreground">{v.domain}</span>
               ) : null}
