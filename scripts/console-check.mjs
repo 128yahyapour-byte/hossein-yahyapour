@@ -19,6 +19,9 @@ page.on("console", (m) => {
 page.on("pageerror", (e) => {
   messages.push(`[pageerror] ${e.message}\n${e.stack ?? ""}`);
 });
+page.on("response", (r) => {
+  if (r.status() >= 400) messages.push(`[HTTP ${r.status()}] ${r.url()}`);
+});
 
 await page.goto(url, { waitUntil: "networkidle" });
 await page.waitForTimeout(4000);
