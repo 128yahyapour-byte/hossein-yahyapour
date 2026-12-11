@@ -100,7 +100,12 @@ export function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-muted-foreground/70">
-          <p>{t.footer.rights}</p>
+          <p>
+            {t.footer.madeWith}{" "}
+            <span aria-hidden="true">😄</span>
+            <span aria-hidden="true"> · </span>
+            {t.footer.rights}
+          </p>
           <a
             href={withBase("/docs/design-system.md")}
             className="border-b border-border pb-0.5 transition-colors hover:border-accent hover:text-accent"

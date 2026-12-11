@@ -111,6 +111,7 @@ const en: Dict = {
     nav: "Navigation",
     reach: "Reach me",
     design: "Design system document",
+    madeWith: "Powered & designed with the help of a free lion",
     rights: "© Hossein Yahyapour",
   },
   theme: { toggle: "Toggle light/dark mode" },
