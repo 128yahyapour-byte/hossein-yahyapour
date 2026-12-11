@@ -19,7 +19,7 @@ export function Hero() {
         <div className="aurora-blob aurora-blob-2" />
       </div>
 
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 pb-12 pt-10 sm:pt-14 md:flex-row md:items-center md:justify-between md:gap-10">
+      <div className="mx-auto max-w-2xl px-5 pb-12 pt-10 sm:pt-14">
         <div className="max-w-2xl">
           <HeroReveal delay={0}>
             <p className="text-sm font-medium text-accent">{t.hero.kicker}</p>
@@ -55,18 +55,6 @@ export function Hero() {
             </p>
           </HeroReveal>
         </div>
-
-        {/* Professional portrait (public/avatar.png) */}
-        <HeroReveal delay={0.2} className="self-center md:self-auto">
-          <img
-            src={withBase("/avatar.webp")}
-            alt={t.hero.name}
-            width={1100}
-            height={1560}
-            loading="eager"
-            className="h-40 w-32 object-cover object-top sm:h-96 sm:w-72 lg:h-[26rem] lg:w-80"
-          />
-        </HeroReveal>
       </div>
 
       {/* Phone/email quick reach, part of hero credibility */}

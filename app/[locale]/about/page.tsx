@@ -33,27 +33,16 @@ export default async function AboutPage({
     <div className="mx-auto max-w-4xl px-5 py-14 sm:py-20">
       {/* Editorial opening */}
       <Reveal>
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-start">
-          <img
-            src={withBase("/avatar.webp")}
-            alt={t.hero.name}
-            width={1100}
-            height={1560}
-            className="h-56 w-44 shrink-0 object-cover object-top sm:h-72 sm:w-56"
-          />
-          <div>
-            <p className="text-sm font-medium text-accent">{t.aboutTeaser.title}</p>
-            <h1 className="mt-3 text-3xl font-black leading-snug tracking-tight sm:text-4xl">
-              {t.aboutTeaser.lead}
-            </h1>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Badge tone="neutral">{personal.born[locale]}</Badge>
-              <Badge tone="neutral">{personal.based[locale]}</Badge>
-              <Badge tone="gold">
-                <span dir="ltr">MBA / DBA</span>
-              </Badge>
-            </div>
-          </div>
+        <p className="text-sm font-medium text-accent">{t.aboutTeaser.title}</p>
+        <h1 className="mt-3 text-3xl font-black leading-snug tracking-tight sm:text-4xl">
+          {t.aboutTeaser.lead}
+        </h1>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Badge tone="neutral">{personal.born[locale]}</Badge>
+          <Badge tone="neutral">{personal.based[locale]}</Badge>
+          <Badge tone="gold">
+            <span dir="ltr">MBA / DBA</span>
+          </Badge>
         </div>
       </Reveal>
       <Reveal delay={0.08}>
