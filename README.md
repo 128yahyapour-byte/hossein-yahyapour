@@ -56,9 +56,9 @@ npm run build      # static export to out/ (+ postbuild root copy)
 
 ## Deploy
 
-**GitHub Pages:** push to `main` — the included workflow builds with
-`NEXT_PUBLIC_BASE_PATH=/hossein-yahyapour` and deploys `out/`.
-Live at: `https://128yahyapour-byte.github.io/hossein-yahyapour/`
+**GitHub Pages:** push to `main` — the included workflow builds with no base
+path and deploys `out/`. The custom domain `128y.ir` is set by `public/CNAME`.
+Live at: `https://128y.ir/`
 
 **Any static host (Vercel/Netlify/FreeMilk preview):** build with **no**
 `NEXT_PUBLIC_BASE_PATH` and serve the `out/` directory.
