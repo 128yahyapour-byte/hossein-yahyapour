@@ -17,16 +17,13 @@ jobs:
           node-version: 22
       - name: Build static site
         env:
-          NEXT_PUBLIC_BASE_PATH: /hossein-yahyapour
-          NEXT_PUBLIC_SITE_URL: https://128yahyapour-byte.github.io/hossein-yahyapour
+          NEXT_PUBLIC_SITE_URL: https://128y.ir
         run: |
           npm install
           npm run build
-      - name: Serve out/ under the base path (as GitHub Pages does)
+      - name: Serve out/ at the root (as GitHub Pages does)
         run: |
-          mkdir -p stage/hossein-yahyapour
-          cp -r out/. stage/hossein-yahyapour/
-          npx --yes http-server stage -p 8080 --silent &
+          npx --yes http-server out -p 8080 --silent &
           sleep 3
       - name: Install Chromium
         run: npx --yes playwright@1.49.1 install --with-deps chromium
@@ -34,12 +31,12 @@ jobs:
         run: npm install playwright@1.49.1 --no-save
       - name: Check console (static build)
         env:
-          CHECK_URL: http://127.0.0.1:8080/hossein-yahyapour/fa/
+          CHECK_URL: http://127.0.0.1:8080/fa/
         run: node scripts/console-check.mjs
       - name: Diff server HTML vs client DOM
         run: |
-          curl -s http://127.0.0.1:8080/hossein-yahyapour/fa/ > /tmp/server.html
-          CHECK_URL=http://127.0.0.1:8080/hossein-yahyapour/fa/ node scripts/dump-client.mjs > /tmp/client.html
+          curl -s http://127.0.0.1:8080/fa/ > /tmp/server.html
+          CHECK_URL=http://127.0.0.1:8080/fa/ node scripts/dump-client.mjs > /tmp/client.html
           grep -o '<body.*</body>' /tmp/server.html | sed 's/<[^>]*>/\n/g; s/&nbsp;/ /g; s/&zwnj;/\u200c/g' | sed '/^\s*$/d' > /tmp/server-text.txt
           grep -o '<body.*</body>' /tmp/client.html | sed 's/<[^>]*>/\n/g; s/&nbsp;/ /g; s/&zwnj;/\u200c/g' | sed '/^\s*$/d' > /tmp/client-text.txt
           diff /tmp/server-text.txt /tmp/client-text.txt | head -80 || true
